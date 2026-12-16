@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="file-cleaner. Find duplicate and damaged files. Never lose the last copy." width="100%">
-</picture>
+<a href="https://aminehammou.dev/tools/file-cleaner.html"><img src="assets/header.png" width="100%" alt="file-cleaner. Get space back from duplicates and never lose the last copy."></a>
 
 [![tests](https://github.com/zed-dz/file-cleaner/actions/workflows/ci.yml/badge.svg)](https://github.com/zed-dz/file-cleaner/actions/workflows/ci.yml)
 
@@ -113,4 +110,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). If you found a way to make it lose a fi
 
 ## Licence
 
-[MIT](LICENSE). Made by Amine Hammou. More tools: https://aminehammou.vercel.app/tools.html
+[MIT](LICENSE). 
+Made by [Amine Hammou](https://aminehammou.dev), a misfit, and proud of it. More free tools: [aminehammou.dev/tools](https://aminehammou.dev/tools.html)
