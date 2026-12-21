@@ -616,16 +616,22 @@ def restore(folder, apply=False, quiet=False):
                 moves[e["to"]] = (e["path"], root)
     say("Mode: " + ("RESTORE" if apply else "DRY RUN (nothing changes)"))
     counts, reasons = defaultdict(int), defaultdict(int)
+    files, total = 0, 0
     for to, (path, top) in moves.items():
         why = None
         if not os.path.lexists(to):
             why = "not in the quarantine folder (already restored or never moved)"
-        elif not is_under(real(os.path.dirname(os.path.abspath(to))), [home]) or is_link(os.lstat(to)) or not os.path.isfile(to):
+        elif (not is_under(real(os.path.dirname(os.path.abspath(to))), [home])
+              or is_link(st := os.lstat(to)) or not os.path.isfile(to)):
             why = "the log points outside the quarantine folder"
-        elif not is_under(real(os.path.dirname(os.path.abspath(path))), [real(top)]):
-            why = "the original place is outside the scanned folder"
-        elif os.path.lexists(path):
-            why = "a file is already there"
+        else:
+            if not apply:
+                files += 1
+                total += st.st_size
+            if not is_under(real(os.path.dirname(os.path.abspath(path))), [real(top)]):
+                why = "the original place is outside the scanned folder"
+            elif os.path.lexists(path):
+                why = "a file is already there"
         if why:
             counts["skipped"] += 1
             reasons[why] += 1
@@ -641,6 +647,8 @@ def restore(folder, apply=False, quiet=False):
         except OSError as e:
             counts["failed"] += 1
             say(f"  failed {show(path)}: {e}")
+    if not apply:
+        say(f"Quarantine: {files} file{'s' if files != 1 else ''} ({human(total)})")
     say("Result: " + (", ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "nothing to do"))
     for why, n in sorted(reasons.items()):
         say(f"  skipped {n}: {why}")
